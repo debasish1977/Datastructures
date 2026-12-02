@@ -1,19 +1,20 @@
 package COMPANY_WISE_PROBLEMS.WALMART.ARRAYS;
-//Clarifying Questions
-//Can the input array be null or empty?
-//Can the array contain positive integers, negative numbers, zero and duplicates?
+//Clarifying questions
+//Can the input contain negative numbers, positive numbers and zero?
+//Can the input contain duplicate values?
 //Are we guranteed exactly one valid solution?
-//Must the two indices be distinct?
-//The input array can contain both +ve & -ve integers?
-//Each input would have exactly one solution?
+//Can I assume the input contains atleast two elements?
+//We cant reuse the same index?
+//Can the indices be returned in any order?
+//What are the constraints on the input values and target?
 
 //Approach
-//A brute-force approach would examine every pair of elements, resulting in O(n²) time and O(1) auxiliary space.
-//We can optimize this using a HashMap that stores previously visited values and their indices.
-//For each element, I calculate its complement as target minus the current value. If the complement exists in the map,
-//I return the previously stored index and the current index.
-//Otherwise, I insert the current value and its index into the map.
-//By checking the complement before inserting the current element, I ensure that we never reuse the same index.
+//A brute force approach would examine every pair of elements resulting in O(N2) time complexity
+//As I iterate through the input array, I calculate the complement by subtracting the current element from the target.
+//If the complement already exists in the HashMap, I return its stored index along with the current index. Otherwise,
+//I insert the current value and its index into the HashMap.
+//By checking for the complement before inserting the current element, I ensure that the same index is never reused.
+//This gives us expected O(N) time complexity and O(N) auxiliary space.
 
 //Time Complexity: O(N)
 //Space Complexity: O(N)
@@ -28,7 +29,7 @@ public class TwoSum {
         for(int i=0;i<nums.length;i++){
             complement = target - nums[i];
             if(map.containsKey(complement)){
-                return new int[] {map.get(complement),i};
+                return new int[]{map.get(complement),i};
             }
             map.put(nums[i],i);
         }
