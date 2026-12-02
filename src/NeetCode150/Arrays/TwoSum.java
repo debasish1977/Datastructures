@@ -1,21 +1,21 @@
 package NeetCode150.Arrays;
 
 //Clarifying questions
-//Can the input contain +ve, -ve & zero values?
-//Can the input array be null or empty?
-//Is the input array sorted or unsorted?
-//Is exactly one valid solution guranteed?
-//Can I use the same element twice?
-//Can I retun the indices in any order?
+//Can the input contain negative numbers, positive numbers and zero?
+//Can the input contain duplicate values?
+//Are we guranteed exactly one valid solution?
+//Can I assume the input contains atleast two elements?
+//We cant reuse the same index?
+//Can the indices be returned in any order?
 //What are the constraints on the input values and target?
 
 //Approach
-//I will use a HashMap to store previously encountered numbers and their corresponding indices
-//I will iterate through the input array once
-//For each element I will calculate the complement as target - nums[i]
-//If the complement exists in the HashMap, I will return its stored index and the current index
-//Otherwise, I will insert the current number and its index into the HashMap
-//Checking before the insertion ensures that I never use the same element twice
+//A brute force approach would examine every pair of elements resulting in O(N2) time complexity
+//As I iterate through the input array, I calculate the complement by subtracting the current element from the target.
+//If the complement already exists in the HashMap, I return its stored index along with the current index. Otherwise,
+//I insert the current value and its index into the HashMap.
+//By checking for the complement before inserting the current element, I ensure that the same index is never reused.
+//This gives us expected O(N) time complexity and O(N) auxiliary space.
 
 //Time Complexity: O(N)
 //Space Complexity: O(N)
@@ -26,15 +26,15 @@ import java.util.Map;
 
 public class TwoSum {
     public int[] twoSum(int[] nums, int target) {
-        if(nums==null || nums.length < 2)return new int[0];
-        Map<Integer,Integer> freqMap = new HashMap<>();
+        if(nums==null || nums.length==0)return new int[0];
+        HashMap<Integer,Integer> map = new HashMap<>();
         int complement = 0;
         for(int i=0;i<nums.length;i++){
             complement = target - nums[i];
-            if(freqMap.containsKey(complement)){
-                return new int[] {freqMap.get(complement),i};
+            if(map.containsKey(complement)){
+                return new int[]{map.get(complement),i};
             }
-            freqMap.put(nums[i],i);
+            map.put(nums[i],i);
         }
         return new int[0];
     }
