@@ -25,20 +25,20 @@ import java.util.Set;
 
 public class LongestConsecutiveSequence {
     public int longestConsecutive(int[] nums) {
-
         if(nums==null || nums.length==0)return 0;
-        HashSet<Integer> seen = new HashSet<>();
-        for(int num:nums){
-            seen.add(num);
-        }
+        HashSet<Integer> set = new HashSet<>();
         int maxLength = 0;
-        for(int num:seen) {
-            if(!seen.contains(num-1)){
-                int current = num;
-                int length = 1;
-                while(seen.contains(current+1)){
-                    current++;
+        int length = 0;
+        for(int num:nums){
+            set.add(num);
+        }
+        for(int num:set){
+            if(!set.contains(num-1)){
+                length = 1;
+                int key = num;
+                while(set.contains(key+1)){
                     length++;
+                    key++;
                 }
                 maxLength = Math.max(length,maxLength);
             }
