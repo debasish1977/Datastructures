@@ -1,19 +1,16 @@
 package NeetCode150.Arrays;
 
 //Clarifying Questions
-//Can the input contain positive, negative & zero values?
+//Can the input contain positive integers, negative integers and zero?
 //Can the input array be null or empty?
-//Should I return true as soon as I find any duplicate?
-//What is the maximum size of input array?
-//Can I use additional memory?
+//Should I return true if any element appears at least twice, and false otherwise?
+//What is the maximum input array size?
+//Are the integer values bounded within a specific range?
 //Can I modify the original input array?
 
 //Approach
-//I will solve this using a HashSet to keep track of previously encountered elements?
-//I will iterate through the input array
-//For each element I will check whether it already exixts in the HashSet
-//If it exists then I found duplicate and will return true
-//If I complete the traversal without finding a duplicate then I return false
+//I will use a HashSet to maintain all previously encountered elements. I will iterate through the input array once. For every element, I //will check whether it already exists in the HashSet. If it does, I will immediately return true. Otherwise, I will insert it into the //HashSet and continue.
+//If I finish traversing the entire array without finding a duplicate, I will return false. This approach takes expected O(N) time and O(N) //auxiliary space, without modifying the original input.
 
 //Time Complexity: O(N)
 //Space Complexity: O(N)

@@ -1,31 +1,37 @@
 package COMPANY_WISE_PROBLEMS.WALMART.ARRAYS;
 //Clarifying questions
-//Can the input array be empty or null?
-//Can the input array contain both +ve & -ve integers?
-//Exactly one solution?
+//Can the input array contain +ve integers,-ve integers and zero?
+//Can the input array itself be null or empty?
+//Can the input array be empty?
+//Is exactly one solution guranteed?
+//Can the same element be used twice?
+//Can the array contain duplicate elements?
+//What are the constraints on array size, integer values and target?
 
 //Approach
-//I will use a single-pass HashMap approach, where the key represents a previously encountered number and the value represents its index.
-//For each element in the input array, I will calculate its complement by subtracting the current element from the target.
-//If the complement exists in the HashMap, I will return its stored index and the current index. Otherwise, I will store the current element and
-//its index in the HashMap. By checking for the complement before inserting the current element, I ensure that the same array element is never used twice.
+//I will solve this problem using a HashMap that stores previously encountered values and their corresponding indices.
+//For every element, I will calculate its complement by subtracting the current value from the target.
+//If the complement exists in the HashMap, I will return its stored index along with the current index.
+//Otherwise, I will insert the current value and its index into the HashMap.
+//By checking for the complement before inserting the current element, I ensure that the same element is not used twice.
 
 //Time Complexity: O(N)
 //Space Complexity: O(N)
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class TwoSum {
     public int[] twoSum(int[] nums, int target) {
-        if(nums==null || nums.length < 2)return new int[0];
+        if(nums==null || nums.length==0)return new int[0];
         int complement = 0;
-        HashMap<Integer,Integer> seen = new HashMap<>();
+        Map<Integer,Integer> map = new HashMap<>();
         for(int i=0;i<nums.length;i++){
             complement = target - nums[i];
-            if(seen.containsKey(complement)){
-                return new int[]{seen.get(complement),i};
+            if(map.containsKey(complement)){
+                return new int[]{map.get(complement),i};
             }
-            seen.put(nums[i],i);
+            map.put(nums[i],i);
         }
         return new int[0];
     }
