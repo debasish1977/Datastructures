@@ -30,7 +30,7 @@ public class GroupAnagrams {
     public List<List<String>> groupAnagrams(String[] strs) {
         List<List<String>> result = new ArrayList<>();
         if(strs==null || strs.length==0)return result;
-        Map<String,List<String>> freqMap = new HashMap<>();
+        HashMap<String,List<String>> map = new HashMap<>();
         for(String str:strs){
             int[] freq = new int[26];
             for(int i=0;i<str.length();i++){
@@ -43,11 +43,12 @@ public class GroupAnagrams {
                 strBuild.append(freq[i]);
             }
             String key = strBuild.toString();
-            if(!freqMap.containsKey(key)){
-                freqMap.put(key,new ArrayList<>());
+            if(!map.containsKey(key))
+            {
+                map.put(key,new ArrayList<>());
             }
-            freqMap.get(key).add(str);
+            map.get(key).add(str);
         }
-        return new ArrayList<>(freqMap.values());
+        return new ArrayList<>(map.values());
     }
 }
