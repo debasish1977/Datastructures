@@ -26,22 +26,22 @@ import java.util.Set;
 public class LongestConsecutiveSequence {
     public int longestConsecutive(int[] nums) {
         if(nums==null || nums.length==0)return 0;
-        HashSet<Integer> set = new HashSet<>();
+        Set<Integer> freqSet = new HashSet<>();
         int maxLength = 0;
         int length = 0;
         for(int num:nums){
-            set.add(num);
+            freqSet.add(num);
         }
-        for(int num:set){
-            if(!set.contains(num-1)){
+        for(int num:freqSet){
+            if(!freqSet.contains(num-1)){
                 length = 1;
                 int key = num;
-                while(set.contains(key+1)){
+                while(freqSet.contains(key+1)){
                     length++;
                     key++;
                 }
-                maxLength = Math.max(length,maxLength);
             }
+            maxLength = Math.max(length,maxLength);
         }
         return maxLength;
     }
