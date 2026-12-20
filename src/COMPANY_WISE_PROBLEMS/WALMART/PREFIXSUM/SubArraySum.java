@@ -1,11 +1,12 @@
 package COMPANY_WISE_PROBLEMS.WALMART.PREFIXSUM;
 
 //Clarifying questions
-//The input array contains both +ve & -ve integers?
-//The input array can be empty?
-//Can k be negative or zero?
-//Do we need to count all contiguous subarrays, including overlapping ones?
-//What are the input size and integer value constraints?
+// Can the input array contain positive integers,
+// negative integers and zeros?
+// Can the input array be null or empty?
+// Can k be negative or zero?
+// Should overlapping contiguous subarrays
+// be counted separately?
 
 //Approach
 //The brute-force approach examines all possible contiguous subarrays using a running sum, resulting in O(n²) time complexity.
@@ -18,23 +19,22 @@ package COMPANY_WISE_PROBLEMS.WALMART.PREFIXSUM;
 //The expected time complexity is O(n), and the auxiliary space complexity is O(n).
 
 //Time Complexity: O(N)
+//Space Complexity: O(N)
 
 import java.util.HashMap;
 
 public class SubArraySum {
     public int subarraySum(int[] nums, int k) {
         if(nums==null || nums.length==0)return 0;
-        HashMap<Integer,Integer> prefixMap = new HashMap<>();
-        prefixMap.put(0,1);
+        int count = 0;
         int prefixSum = 0;
-        int maxCount = 0;
-        for(int i=0;i<nums.length;i++){
-            prefixSum += nums[i];
-            if(prefixMap.containsKey(prefixSum -k)){
-                maxCount += prefixMap.get(prefixSum -k);
-            }
-            prefixMap.put(prefixSum,prefixMap.getOrDefault(prefixSum,0)+1);
+        HashMap<Integer,Integer> freqMap = new HashMap<Integer,Integer>();
+        freqMap.put(0,1);
+        for(int num:nums){
+            prefixSum += num;
+            count += freqMap.getOrDefault((prefixSum-k),0);
+            freqMap.put(prefixSum,freqMap.getOrDefault(prefixSum,0)+1);
         }
-        return maxCount;
+        return count;
     }
 }
