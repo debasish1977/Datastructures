@@ -1,5 +1,3 @@
-package COMPANY_WISE_PROBLEMS.WALMART.BINARY_TREE;
-
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -48,14 +46,7 @@ package COMPANY_WISE_PROBLEMS.WALMART.BINARY_TREE;
 //Time Complexity: O(N)
 //Space Complexity: O(W)
 
-    import BinaryTree.TreeNode;
-
-    import java.util.ArrayDeque;
-    import java.util.ArrayList;
-    import java.util.List;
-    import java.util.Queue;
-
-public class BinaryTreeLevelOrderTraversal {
+class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
         List<List<Integer>> result = new ArrayList<>();
         if(root==null){
@@ -64,9 +55,9 @@ public class BinaryTreeLevelOrderTraversal {
         Queue<TreeNode> queue = new ArrayDeque<>();
         queue.offer(root);
         while(!queue.isEmpty()){
-            int levelSize = queue.size();
-            List<Integer> currentLevel = new ArrayList<>(levelSize);
-            for(int i=0;i<levelSize;i++){
+            int size = queue.size();
+            List<Integer> currentLevel = new ArrayList<>();
+            for(int i=0;i<size;i++){
                 TreeNode current = queue.poll();
                 currentLevel.add(current.val);
                 if(current.left!=null){
@@ -75,6 +66,7 @@ public class BinaryTreeLevelOrderTraversal {
                 if(current.right!=null){
                     queue.offer(current.right);
                 }
+
             }
             result.add(currentLevel);
         }
