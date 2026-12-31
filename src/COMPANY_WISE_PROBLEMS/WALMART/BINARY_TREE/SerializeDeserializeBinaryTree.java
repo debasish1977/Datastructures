@@ -1,5 +1,3 @@
-import java.util.List;
-
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -43,7 +41,7 @@ import java.util.List;
 
 
 
-class BinaryTreeLevelOrderTraversal {
+class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
         List<List<Integer>> result = new ArrayList<>();
         if(root ==null)return result;
