@@ -1,22 +1,33 @@
 package COMPANY_WISE_PROBLEMS.WALMART.ARRAYS;
 
 //Clarifying questions
-//Can the input array be null or empty?
-//Do all strings contain only lowercase English letters?
-//I can return the answer in any order?
-//Can the input contain duplicate strings?
-//Can I return the groups and their elements in any order?
-//What is the maximum number of strings and maximum length of each string?
+// Does each string contain only lowercase English letters?
+// Can the array contain empty strings?
+// Can the array contain duplicate strings?
+// Can I return the groups and their elements in any order?
+// What are the maximum number and length of strings?
+// Can individual strings be null?
 
-//Approach
-//Since all strings contain only lowercase English letters, I will use a fixed-size frequency array of length 26
-//to count the occurrences of each character.
-//For every string, I will generate a canonical signature by serializing its character frequencies with delimiters.
-//Two strings are anagrams if and only if their character frequency signatures are identical.
-//I will use a HashMap where the key is the frequency signature and the value is a list of strings sharing that signature.
-//If the signature does not exist, I will create a new list. Otherwise, I will append the current string to the existing list.
-//Finally, I will return all the grouped lists from the HashMap.
-//The expected time complexity is O(N × K), where N is the number of strings and K is the maximum string length.
+// Approach:
+// Anagrams contain identical character frequencies.
+//
+// 1. Initialize a HashMap that maps a frequency
+//    signature to a list of strings.
+//
+// 2. Iterate through each string in the input array.
+//
+// 3. Create a frequency array of size 26 and count
+//    the occurrences of each character.
+//
+// 4. Generate a unique key from the frequency array
+//    using a delimiter to avoid ambiguous signatures.
+//
+// 5. If the key does not exist in the HashMap,
+//    initialize an empty list for that key.
+//
+// 6. Add the current string to its corresponding group.
+//
+// 7. Return all the grouped lists from the HashMap.
 
 //Time complexity: O(n*k)
 //Space Complexity: O(n*k)
@@ -28,9 +39,8 @@ import java.util.Map;
 
 public class GroupAnagrams {
     public List<List<String>> groupAnagrams(String[] strs) {
-        List<List<String>> result = new ArrayList<>();
-        if(strs==null || strs.length==0)return result;
-        HashMap<String,List<String>> map = new HashMap<>();
+        if(strs==null)return new ArrayList<>();
+        Map<String,List<String>> freqMap = new HashMap<>();
         for(String str:strs){
             int[] freq = new int[26];
             for(int i=0;i<str.length();i++){
@@ -38,17 +48,12 @@ public class GroupAnagrams {
                 freq[ch-'a']++;
             }
             StringBuilder strBuild = new StringBuilder();
-            for(int i=0;i<freq.length;i++){
-                strBuild.append('#');
-                strBuild.append(freq[i]);
+            for(int count:freq){
+                strBuild.append('#').append(count);
             }
             String key = strBuild.toString();
-            if(!map.containsKey(key))
-            {
-                map.put(key,new ArrayList<>());
-            }
-            map.get(key).add(str);
+            freqMap.computeIfAbsent(key,k -> new ArrayList<>()).add(str);
         }
-        return new ArrayList<>(map.values());
+        return new ArrayList<>(freqMap.values());
     }
 }
