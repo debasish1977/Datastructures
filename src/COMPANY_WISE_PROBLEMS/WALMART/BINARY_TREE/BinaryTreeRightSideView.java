@@ -17,33 +17,28 @@ package COMPANY_WISE_PROBLEMS.WALMART.BINARY_TREE;
  */
 
 //Clarifying questions
-// Can the root be null, and should I return an empty list in that case?
-// Can the tree contain duplicate or negative values?
-// Can the tree be skewed or unbalanced?
-// Should the visible nodes be returned from top to bottom?
+// Can the root be null? Should I return an empty list?
+// Should the result be ordered from top to bottom?
+// Can node values be positive, negative or zero?
+// Can the tree contain duplicate values?
+// Can the tree be balanced or skewed?
 // What is the maximum number of nodes?
 
-
-// Approach
-// I will solve this problem using Breadth-First
-// Search with a FIFO queue.
-// 1. Initialize the result list.
-// 2. If the root is null, return the empty list.
-// 3. Initialize a queue and enqueue the root.
+//Approach
+// 1. Initialize a result list.
+// 2. If root is null, return the empty list.
+// 3. Initialize a FIFO queue and enqueue the root.
 // 4. While the queue is not empty:
-//    a. Capture the current queue size,
-//       representing the number of nodes
-//       belonging to the current level.
+//    a. Capture the current level size.
 //    b. Process exactly levelSize nodes.
-//    c. Dequeue the current node.
-//    d. If the current node is the last node
-//       at this level, add its value to result.
-//    e. Enqueue its left and right children
-//       if they are not null.
+//    c. If the current node is the last node
+//       of the level, add its value to the result.
+//    d. Enqueue its left child if non-null.
+//    e. Enqueue its right child if non-null.
 // 5. Return the result.
-// Time Complexity: O(N)
-// Auxiliary Space Complexity: O(W)
-// W = Maximum width of the binary tree.
+
+//Time Complexity: O(N)
+//Space Complexity: O(W)
 
     import BinaryTree.TreeNode;
 
@@ -56,19 +51,18 @@ public class BinaryTreeRightSideView {
     //BFS Level order traversal
     public List<Integer> rightSideView(TreeNode root){
         List<Integer> result = new ArrayList<>();
-        if(root==null){
-            return result;
-        }
+        if(root==null)return result;
         Queue<TreeNode> queue = new ArrayDeque<>();
         queue.offer(root);
         while(!queue.isEmpty()){
-            int levelSize = queue.size();
-            for(int i=0;i<levelSize;i++){
+            int size = queue.size();
+            for(int i=0;i<size;i++){
                 TreeNode current = queue.poll();
-                if(i==levelSize-1){
+                if(i==size-1){
                     result.add(current.val);
                 }
-                if(current.left != null){
+                if(current.left!=null)
+                {
                     queue.offer(current.left);
                 }
                 if(current.right!=null){
